@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — Chidinma Samson</title>
+<meta name="claude:search" content="Work index of a healthtech product designer: five case studies across insurance, patients and hospitals, filterable by healthcare or insurance, plus a playable whack-a-mole game about UX bugs. Dark teal and magenta portfolio with smooth animated filtering.">
+<script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.page-glow{position:absolute;width:700px;height:700px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(209,31,104,.32),transparent 62%);filter:blur(20px);pointer-events:none;z-index:-1}
+:root[data-theme=light] .page-glow{background:radial-gradient(circle,rgba(209,31,104,.14),transparent 62%)}
+.phead{position:relative;padding-top:clamp(56px,6vw,96px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.phead h1{font-size:clamp(40px,5.4vw,64px);line-height:1.12;letter-spacing:-.05em;font-weight:800;margin:24px 0 0;max-width:13ch}
+.phead h1 em{font-style:normal;color:var(--accent)}
+.phead .lede{font-size:clamp(17px,1.5vw,20px);margin-top:24px;max-width:700px}
+.pnote{width:268px;padding:36px 24px 24px;border-radius:6px;background:#fcb9d9;color:#101828;rotate:4deg;box-shadow:0 14px 28px rgba(0,0,0,.3);position:relative;margin-bottom:10px}
+.pnote::before{content:"";position:absolute;left:47%;top:10px;width:16px;height:16px;border-radius:50%;background:#d11f68}
+.pnote b{display:block;font-size:17px;line-height:1.4}.pnote span{display:block;margin-top:14px;font-size:14px;color:#7a1040}
+@media (max-width:860px){.phead{grid-template-columns:1fr}.pnote{width:240px}}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px;position:sticky;top:96px;z-index:5;padding:10px 0}
+.chips{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.fchip{position:relative;z-index:1;height:38px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px;font-weight:500;transition:color .3s ease,border-color .3s ease,transform .16s var(--ease-out)}
+.fchip:active{transform:scale(.96)}
+.fchip[aria-pressed=true]{color:#fefefe;font-weight:700;border-color:var(--pink);background:var(--pink)}
+.fchip i{font-style:normal;opacity:.7;margin-left:6px;font-variant-numeric:tabular-nums}
+.showing{font-size:14px;color:var(--faint)}
+.plist{display:grid;gap:40px;margin-top:32px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-radius:36px;background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:border-color .3s ease,box-shadow .4s var(--ease-out)}
+.proj.flip .pvis{order:2}
+.proj.feat{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.pvis{position:relative;background:var(--visual);min-height:420px;overflow:hidden}
+.pvis .s{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.3);transition:transform .7s var(--ease-out)}
+.pvis .s img{width:100%}
+.pvis .s.m{border-radius:22px}
+.pvis .soft{position:absolute;width:56%;aspect-ratio:1;left:22%;top:12%;border-radius:50%;background:rgba(254,254,254,.3)}
+.pdet{padding:44px;display:grid;gap:18px;align-content:center}
+.pdet h2{margin:0;font-size:clamp(26px,2.6vw,32px);line-height:1.18;letter-spacing:-.04em;font-weight:800}
+.proj.feat .pdet h2{font-size:clamp(30px,3vw,40px)}
+.pdet small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#9aa4a6;margin-bottom:6px}
+.pdet p{margin:0;color:var(--muted);line-height:1.4}
+.res{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:var(--ok-bg);color:var(--ok-ink);font-size:15px;font-weight:700;width:max-content;max-width:100%}
+.res::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok-dot)}
+.roles{display:flex;gap:8px;flex-wrap:wrap}.roles span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
+.pdet .link-arrow{color:var(--accent);font-size:16px}
+@media (hover:hover) and (pointer:fine){.proj:hover{border-color:color-mix(in srgb,var(--pink) 45%,var(--line));box-shadow:var(--shadow)}.proj:hover .pvis .s{transform:translateY(-8px)}.proj:hover .pvis .s.m{transform:translateY(-16px) rotate(-1.5deg)}}
+@media (max-width:900px){.proj,.proj.feat{grid-template-columns:1fr}.proj.flip .pvis{order:0}.pvis{min-height:0;aspect-ratio:640/480}.pdet{padding:28px}}
+.proj[hidden]{display:none}
+/* Playground */
+.play{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:center}
+.play h2{display:flex;align-items:center;gap:10px;margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em}.play h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.play .intro p{color:var(--muted);font-size:15px;line-height:1.4;margin:20px 0 0}
+.game{display:grid;grid-template-columns:460px minmax(0,1fr);border-radius:32px;background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:border-color .3s ease,box-shadow .4s var(--ease-out)}
+.gvis{position:relative;background:var(--visual);min-height:398px}
+.gboard{position:absolute;left:30px;top:37px;width:380px;height:353px;border-radius:18px;background:#0a1e21;border:1.5px solid #16363b;display:grid;grid-template-columns:repeat(3,1fr);padding:16px 16px 0}
+.gh{position:relative;overflow:hidden}.gh::before{content:"";position:absolute;left:7%;right:7%;bottom:22px;height:30px;border-radius:50%;background:#010708}.gh::after{content:"";position:absolute;left:3%;right:3%;bottom:8px;height:27px;border-radius:50%;background:#1d4046}
+.gh img{position:absolute;left:50%;bottom:22px;width:64px;margin-left:-32px;transition:transform .5s var(--ease-out);transform:translateY(30%)}
+.gh.down img{transform:translateY(120%)}
+.gvis .note{position:absolute;left:250px;top:250px;width:170px;padding:28px 18px 18px;border-radius:6px;background:#fcb9d9;color:#101828;rotate:6deg;font-size:15px;font-weight:700;line-height:1.4;box-shadow:0 12px 20px rgba(0,0,0,.3)}
+.gvis .note::before{content:"";position:absolute;left:79px;top:8px;width:12px;height:12px;border-radius:50%;background:#d11f68}
+.gdet{padding:44px;display:grid;gap:18px;align-content:center}
+.gdet .chips span{padding:6px 12px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em}.gdet .chips span:first-child{background:var(--pink);color:#fff}
+.gdet h3{margin:0;font-size:clamp(34px,3.4vw,44px);line-height:1.1;letter-spacing:-.05em;font-weight:800}
+.gdet p{margin:0;color:var(--muted);font-size:17px;line-height:1.4}
+.facts3{display:flex;gap:28px}.facts3 div{display:flex;align-items:flex-end;gap:8px}.facts3 b{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.04em}.facts3 span{font-size:14px;color:var(--faint)}
+.gdet .acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-top:6px}
+@media (hover:hover) and (pointer:fine){.game:hover{border-color:color-mix(in srgb,var(--pink) 45%,var(--line));box-shadow:var(--shadow)}}
+@media (max-width:1100px){.play{grid-template-columns:1fr;gap:28px}}
+@media (max-width:860px){.game{grid-template-columns:1fr}.gvis{min-height:0;aspect-ratio:460/398}.gboard{left:6.5%;top:9%;width:82.6%;height:88.6%;padding:3.5% 3.5% 0}.gh img{width:52px;margin-left:-26px}.gvis .note{left:auto;right:4%;top:auto;bottom:6%;width:140px;font-size:13px}.gdet{padding:28px}}
+</style>
+</head>
+<body data-page="work" data-defer-reveal="1">
+<header data-nav></header>
+<main class="wrap" style="position:relative">
+  <div class="page-glow"></div>
+  <div class="phead">
+    <div><p class="eyebrow" data-reveal>Work</p><h1 data-split>Problems worth solving, <em>one human at a time.</em></h1><p class="lede" data-reveal>Five case studies from one healthcare ecosystem: insurance, patients and hospitals. Here is what I noticed, what I changed and what got better.</p></div>
+    <div class="pnote" data-reveal><b>Every project starts with a person who’s stuck. I like helping them get unstuck.</b><span>— Chidinma</span></div>
+  </div>
+  <div class="filters" role="toolbar" aria-label="Filter projects">
+    <div class="chips">
+      <button class="fchip" type="button" data-f="all" aria-pressed="true">All work<i>5</i></button>
+      <button class="fchip" type="button" data-f="health" aria-pressed="false">Healthcare<i>5</i></button>
+      <button class="fchip" type="button" data-f="ins" aria-pressed="false">Insurance<i>2</i></button>
+    </div>
+    <span class="showing" aria-live="polite">Showing 5 projects</span>
+  </div>
+  <div class="plist" id="plist"></div>
+
+  <section aria-labelledby="pg-h">
+    <div class="play">
+      <div class="intro" data-reveal><h2 id="pg-h">Playground</h2><p>A home for little experiments and games. Because good design should be fun sometimes, too.</p></div>
+      <a class="game" href="game.html" data-reveal aria-label="Play Whack-a-Mole">
+        <div class="gvis"><div class="gboard" id="gboard"></div><div class="note">How fast are your reflexes?</div></div>
+        <div class="gdet"><div class="chips"><span>NEW</span><span>30 SEC GAME</span></div><h3>Whack-a-Mole</h3>
+          <p>UX bugs keep popping up: tiny tap targets, jargon, dead ends. Whack them in 30 seconds, spare the good patterns, and earn the Bug Squasher badge.</p>
+          <div class="facts3"><div><b>9</b><span>holes</span></div><div><b>30</b><span>seconds</span></div><div><b>3</b><span>lives</span></div></div>
+          <div class="acts"><span class="btn">Play now</span><span class="link-arrow" style="color:var(--accent)">See how it plays <span class="ic-arrow"></span></span></div></div>
+      </a>
+    </div>
+  </section>
+</main>
+<div data-footer></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const {ICON,reduce}=window.CS;
+const P=[
+ {f:'health ins',href:'cs-insura360.html',feat:1,tag:'Featured  ·  Healthtech  ·  Marketplace',t:'Insura360 — health insurance marketplace',pb:'Fewer than 5 million Nigerians have health insurance, and the people who want it can’t find the right plan.',did:'Designed a marketplace where every HMO’s plans sit on one shelf, with an AI guide that suggests the best fit plus two alternatives.',res:'AI-guided plan discovery',roles:['Product design','UI design'],vis:[['cs/ins-2',3.3,11.7,78],['cs/ins-1',62.5,25,24.2,1]]},
+ {f:'health',href:'cs-consultation.html',flip:1,tag:'Patient experience',t:'KompleteCare — Instant consultation',pb:'Patients opened instant consultation, saw no doctors online, and left.',did:'Showed who’s online and who’s next, added language filters, and a bell that alerts offline doctors.',res:'+20% completed consultations',roles:['Product design','Web'],vis:[['scr-ic',6.1,13,87.8]],soft:1},
+ {f:'health',href:'cs-pricing.html',tag:'Healthtech  ·  Hospital operations',t:'KompleteCare EMR — Hospital pricing & HMO tariff',pb:'Hospitals run several cards and HMO tariffs, but the old flow had room for one price list.',did:'Redesigned pricing with hospital cards, bulk upload, duplicate-with-% and flags for misaligned HMO tariffs.',res:'Hospitals priced services in under 45 minutes',roles:['Product design','Workflows'],vis:[['cs/pr-0',6.1,13.8,87.8]]},
+ {f:'health ins',href:'cs-claims.html',flip:1,tag:'Healthtech  ·  Claims & billing',t:'KompleteCare EMR — Getting paid by HMOs',pb:'Without documentation, hospitals lost track of services given to HMO patients, and HMOs didn’t pay.',did:'Led the design of authorization codes, bulk claims, bills and payment reconciliation.',res:'200+ hospitals signed up at launch',roles:['Product design','Health finance'],vis:[['scr-claims',6.1,13.8,87.8]]},
+ {f:'health',href:'cs-inpatient.html',tag:'Healthtech  ·  Ward management',t:'KompleteCare EMR — In-patient admission',pb:'Nobody could see which beds were free, and patient care got lost between shifts.',did:'Designed a bed board, one admission flow for insured and paying patients, vital-sign trends and cleaner jobs on WhatsApp or SMS.',res:'Doctors, nurses and cleaners in one flow',roles:['Product design','Workflows'],vis:[['scr-ward',6.1,13.8,87.8]]}
+];
+const list=document.getElementById('plist');
+list.innerHTML=P.map(p=>`<article class="proj${p.feat?' feat':''}${p.flip?' flip':''}" data-f="${p.f}" data-reveal>
+ <a class="pvis" href="${p.href}" aria-label="${p.t}" tabindex="-1">${p.soft?'<span class="soft"></span>':''}${p.vis.map(([k,x,y,w,m])=>`<span class="s${m?' m':''}" style="left:${x}%;top:${y}%;width:${w}%"><img src="assets/${k}.webp" alt="" loading="lazy"></span>`).join('')}</a>
+ <div class="pdet"><span class="tag">${p.tag}</span><h2><a href="${p.href}">${p.t}</a></h2>
+ <div><small>THE PROBLEM</small><p>${p.pb}</p></div><div><small>WHAT I DID</small><p>${p.did}</p></div>
+ <span class="res">${p.res}</span><div class="roles">${p.roles.map(r=>`<span>${r}</span>`).join('')}</div>
+ <div>${p.feat?`<a class="btn" href="${p.href}">View case study</a>`:`<a class="link-arrow" href="${p.href}">View case study ${ICON.arrow}</a>`}</div></div></article>`).join('');
+
+/* Filters: cards rearrange with Flip */
+const chips=[...document.querySelectorAll('.fchip')],cards=[...list.children],show=document.querySelector('.showing');
+const apply=f=>{
+  chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));
+  const state=window.Flip&&!reduce?Flip.getState(cards):null;
+  let n=0;cards.forEach(c=>{const on=f==='all'||c.dataset.f.split(' ').includes(f);c.hidden=!on;if(on)n++;});
+  show.textContent=`Showing ${n} project${n===1?'':'s'}`;
+  if(state)Flip.from(state,{duration:.7,ease:'expo.inOut',absolute:true,scale:false,onEnter:els=>gsap.fromTo(els,{opacity:0,y:30},{opacity:1,y:0,duration:.6,ease:'expo.out'}),onLeave:els=>gsap.to(els,{opacity:0,y:-10,duration:.3,ease:'power2.in'}),onComplete:()=>ScrollTrigger.refresh()});
+};
+if(window.gsap&&window.Flip)gsap.registerPlugin(Flip);
+chips.forEach(c=>c.addEventListener('click',()=>apply(c.dataset.f)));
+
+/* Little board on the game card */
+const b=document.getElementById('gboard');b.innerHTML=Array.from({length:9},(_,i)=>`<span class="gh${[1,3,5,8].includes(i)?'':' down'}"><img src="assets/mole.png" alt=""></span>`).join('');
+if(window.gsap&&!reduce){const hs=[...b.children];setInterval(()=>{if(document.hidden)return;const h=hs[Math.floor(Math.random()*9)];h.classList.toggle('down');},900);}
+window.CS.reveal();
+}
+</script>
+</body>
+</html>

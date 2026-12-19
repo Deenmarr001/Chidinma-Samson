@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whack-a-Mole — Chidinma Samson</title>
+<meta name="claude:search" content="A 30-second whack-a-mole game about UX bugs from a product designer's portfolio. Tap moles labelled with bugs like tiny tap targets and jargon, leave good patterns alone, build combos and earn a Bug Squasher badge. Dark teal and magenta arcade style.">
+<script>try{var t=localStorage.getItem('cs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0 18px}
+.gbar .l{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.gbar .l span{padding:5px 10px;border-radius:999px;background:var(--chip);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.gbar .r{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--faint)}.gbar .r b{color:var(--ink)}
+.timer{padding:6px 12px;border-radius:999px;background:var(--pink);color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.hearts{display:flex;gap:4px;color:var(--pink)}.hearts svg{width:20px;height:20px;transition:transform .3s var(--ease-out),opacity .3s ease}.hearts svg.gone{opacity:.25;transform:scale(.8)}
+.tbar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--pink);transform-origin:left}
+.view{flex:1;display:none;padding:36px 0 48px}.view.on{display:block}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.start h1{font-size:clamp(48px,6.4vw,92px);line-height:1;letter-spacing:-.05em;font-weight:800;margin:18px 0 0}.start h1 em{font-style:normal;color:var(--pink)}
+.start p{font-size:18px;color:var(--muted);max-width:520px;line-height:1.45;margin:22px 0 0}
+.legend{display:grid;gap:10px;margin-top:24px;justify-items:start}.legend span{display:inline-flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:700}.legend span i{font-style:normal;font-weight:500;color:var(--faint)}.legend span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}.legend span.g::before{background:#16b679}
+.row2{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.arena{position:relative;width:100%;max-width:560px;aspect-ratio:500/464;border-radius:28px;background:#0a1e21;border:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:2% 4% 0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:root[data-theme=light] .arena{background:#0c2327}
+.hole{position:relative;overflow:hidden;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.hole::before{content:"";position:absolute;left:7%;right:7%;bottom:15%;height:24%;border-radius:50%;background:#010708}
+.hole::after{content:"";position:absolute;left:3%;right:3%;bottom:4%;height:20%;border-radius:50%;background:#1d4046;z-index:3}
+.critter{position:absolute;left:50%;bottom:17%;width:56%;transform:translate(-50%,150%);z-index:2;transition:transform .22s var(--ease-out)}
+.hole.up .critter{transform:translate(-50%,0)}
+.hole.hit .critter{transform:translate(-50%,150%) rotate(-14deg);transition-duration:.16s}
+.critter img{width:100%}
+.check{display:grid;place-items:center;aspect-ratio:1;width:82%;margin:0 auto 10%;border-radius:50%;background:#1e8e4e;border:4px solid #fff}
+.check svg{width:54%}
+.lab{position:absolute;left:50%;top:4%;transform:translate(-50%,8px);opacity:0;padding:4px 9px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;z-index:4;transition:opacity .18s ease,transform .22s var(--ease-out)}
+.hole.good .lab{background:#1e8e4e}
+.hole.up .lab{opacity:1;transform:translate(-50%,0)}
+.pop{position:absolute;z-index:6;font-size:28px;font-weight:800;color:var(--pink);pointer-events:none}
+.pop.bad{color:#f5b546}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.panel{border-radius:24px;background:var(--surface);border:1px solid var(--line);padding:28px}
+.nums{display:flex;gap:32px;padding-bottom:20px;border-bottom:1px solid var(--line)}.nums b{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.nums span{font-size:12px;color:var(--faint)}
+.last{margin-top:20px;min-height:170px}.last .k{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em}.last.oops .k{background:#b7791f}
+.last h3{margin:14px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}.last p{margin:10px 0 0;color:var(--muted);line-height:1.5}
+.hint{display:flex;gap:10px;align-items:center;margin-top:18px;padding:10px 14px;border-radius:12px;background:var(--chip);font-size:13px;color:var(--muted);width:max-content;max-width:100%}.hint::before{content:"✓";display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:#1e8e4e;color:#fff;font-size:11px}
+.res{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.badge{position:relative;aspect-ratio:1;border-radius:50%;background:#d11f68;border:10px solid #fcb9d9;display:grid;place-items:center;align-content:center;gap:8px;color:#fff;text-align:center;max-width:400px;width:100%;justify-self:center}
+.badge::after{content:"";position:absolute;inset:7%;border-radius:50%;border:2px dashed rgba(255,255,255,.55)}
+.badge small{font-size:15px;font-weight:800;letter-spacing:.16em}.badge img{width:28%}.badge b{font-size:clamp(18px,2.2vw,24px);font-weight:800;letter-spacing:.06em}
+.res h2{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}.res h2 em{font-style:normal;color:var(--pink)}
+.res .k{display:inline-flex;padding:5px 10px;border-radius:999px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em}
+.res p{color:var(--muted);font-size:17px;line-height:1.45;margin:16px 0 0;max-width:560px}
+.rnums{display:flex;gap:44px;margin-top:24px}.rnums b{display:block;font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}.rnums span{font-size:12px;color:var(--faint)}
+.lessons{margin:24px 0 0;padding:0;list-style:none;display:grid}.lessons li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}.lessons li span{font-weight:500;color:var(--faint);text-align:right}.lessons li b::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:10px;border-radius:50%;background:#1e8e4e;color:#fff;font-size:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}.confetti i{position:absolute;width:10px;height:10px;border-radius:2px}
+.howto{position:fixed;inset:0;z-index:90;background:rgba(5,19,22,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}
+.howto.on{display:grid}.howto>div{max-width:440px;border-radius:24px;background:var(--surface);border:1px solid var(--line);padding:28px;box-shadow:var(--shadow)}
+.howto h3{margin:0;font-size:24px;font-weight:800}.howto ol{margin:14px 0 20px;padding-left:20px;color:var(--muted);line-height:1.6}
+@media (max-width:900px){.start,.play,.res{grid-template-columns:1fr;gap:28px}.arena{max-width:520px}.badge{max-width:280px}.rnums{gap:28px}}
+</style>
+</head>
+<body data-page="game">
+<div class="wrap" style="width:100%">
+  <div class="gbar"><a class="l" href="work.html" aria-label="Back to work">Whack-a-Mole <span>PLAYGROUND</span></a>
+    <div class="r"><span class="timer" id="timer" hidden>00:30</span><span class="hearts" id="hearts" hidden></span><span id="best">Best: <b>0 pts</b></span><b id="pts" hidden>0 pts</b><a href="work.html">Exit</a></div></div>
+  <div class="tbar" id="tbar" hidden><i></i></div>
+
+  <section class="view on" id="v-start" aria-label="Start">
+    <div class="start">
+      <div><span class="tag">Playground · 30 seconds · 9 holes</span><h1>Whack-a-<em>Mole.</em></h1>
+        <p>UX bugs keep popping up: tiny tap targets, jargon, dead ends. Whack them before they ship, and leave the good patterns alone.</p>
+        <div class="legend"><span>Whack a UX bug <i>+20 pts</i></span><span class="g">Hit a good pattern <i>−1 life</i></span><span>Three hits in a row <i>combo ×2</i></span></div>
+        <div class="row2"><button class="btn" type="button" id="go">Start whacking</button><button class="btn ghost" type="button" id="how">How it works</button></div></div>
+      <div class="arena" id="demo" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-play" aria-label="Game">
+    <div class="play"><div class="arena" id="board" role="group" aria-label="Nine holes"></div>
+      <div class="panel"><div class="nums"><div><b id="n-bugs">0</b><span>bugs whacked</span></div><div><b id="n-combo">×1</b><span>combo</span></div><div><b id="n-lives">3</b><span>lives left</span></div></div>
+        <div class="last" id="last" aria-live="polite"><span class="k">READY</span><h3>Watch the holes</h3><p>Moles are UX bugs. Whack them. Green checks are good patterns: leave them alone.</p></div>
+        <div class="hint">Green checks are good patterns. Leave them alone.</div></div></div>
+  </section>
+
+  <section class="view" id="v-res" aria-label="Results">
+    <div class="res"><div class="badge" id="badge"><small>CERTIFIED</small><img src="assets/mole.png" alt=""><b>BUG SQUASHER</b></div>
+      <div><span class="k" id="r-k">TIME’S UP</span><h2 id="r-h">You’re a certified <em>Bug Squasher.</em></h2><p id="r-p"></p>
+        <div class="rnums"><div><b id="r-bugs">0</b><span>bugs whacked</span></div><div><b id="r-acc">0%</b><span>accuracy</span></div><div><b id="r-combo">×1</b><span>best combo</span></div></div>
+        <ul class="lessons" id="lessons"></ul>
+        <div class="row2"><button class="btn" type="button" id="again">Play again</button><button class="btn ghost" type="button" id="share">Share my score</button></div>
+        <p style="font-size:15px"><a href="mailto:thechidinmasamson@gmail.com" style="color:var(--accent);font-weight:700">Want a bug squasher on your team? Let’s talk.</a></p></div></div>
+  </section>
+</div>
+<div class="howto" id="howto" role="dialog" aria-label="How it works"><div><h3>How it works</h3><ol><li>Moles pop up wearing a UX bug. Tap them for +20 points.</li><li>Green checks are good patterns. Tapping one costs a life.</li><li>Three hits in a row doubles your points. Keep the streak going.</li><li>You have 30 seconds and 3 lives.</li></ol><button class="btn" type="button" id="howclose">Got it</button></div></div>
+<div class="confetti" id="confetti"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,g=window.gsap;
+const $=s=>document.querySelector(s);
+const BUGS=[['Tiny tap target','A 24px “Confirm” button on a phone. Thumbs miss it, especially for older patients. The fix: at least 44px tall, full width.','Buttons at least 44px tall'],
+ ['Jargon','Say “you pay 20%”, not “co-payment”.','Say “you pay 20%”, not “co-payment”'],
+ ['Dead end','Every empty state needs a next step.','Every empty state needs a next step'],
+ ['Mystery icon','Icons need a label.','Icons need a label'],
+ ['Wall of text','Short lines, one idea each.','Short lines, one idea each']];
+const GOOD=[['Clear label','Green checks are good patterns. Leave them alone.'],['Clear error message','“Card number is too short. Check the 16 digits on the front.” That is exactly what a good error says: what went wrong, and how to fix it.']];
+const checkSVG='<span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const mk=el=>{el.innerHTML=Array.from({length:9},(_,i)=>`<button class="hole" type="button" aria-label="Hole ${i+1}"><span class="lab"></span><span class="critter"></span></button>`).join('');return [...el.children];};
+const heart='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.8 0 5.8 4.1 4.3 7.4C19.5 16.4 12 21 12 21Z"/></svg>';
+let best=0;try{best=+localStorage.getItem('cs-wam-best')||0}catch(_){}
+const setBest=()=>$('#best').innerHTML=`Best: <b>${best} pts</b>`;setBest();
+const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));const playing=id==='v-play';['#timer','#hearts','#pts','#tbar'].forEach(s=>$(s).hidden=!playing);$('#best').hidden=playing;
+  if(g&&!reduce)g.from('#'+id+' > *',{opacity:0,y:20,duration:.6,ease:'expo.out'});};
+
+/* Demo board on the start screen */
+const demo=mk($('#demo'));
+const demoSet=[[1,'b','Tiny tap target'],[3,'g','Clear label'],[5,'b','Jargon'],[8,'b','Dead end']];
+const paint=(h,kind,label)=>{h.classList.remove('good');h.querySelector('.critter').innerHTML=kind==='g'?checkSVG:'<img src="assets/mole.png" alt="">';h.querySelector('.lab').textContent=label;if(kind==='g')h.classList.add('good');};
+demoSet.forEach(([i,k,l])=>{paint(demo[i],k,l);demo[i].classList.add('up');});
+let demoT=setInterval(()=>{if(document.hidden||!$('#v-start').classList.contains('on'))return;const up=demo.filter(h=>h.classList.contains('up'));const down=demo.filter(h=>!h.classList.contains('up'));const a=up[Math.floor(Math.random()*up.length)],b=down[Math.floor(Math.random()*down.length)];a.classList.remove('up');const pick=Math.random()<.25?['g',GOOD[0][0]]:['b',BUGS[Math.floor(Math.random()*BUGS.length)][0]];setTimeout(()=>{paint(b,pick[0],pick[1]);b.classList.add('up');},260);},1100);
+
+/* Game */
+const holes=mk($('#board'));let S,tick,spawnT;
+const pad=n=>String(n).padStart(2,'0');
+const hud=()=>{$('#pts').textContent=S.pts+' pts';$('#n-bugs').textContent=S.bugs;$('#n-combo').textContent='×'+Math.max(1,S.streak);$('#n-lives').textContent=S.lives;$('#hearts').innerHTML=Array.from({length:3},(_,i)=>heart.replace('<svg',`<svg class="${i<S.lives?'':'gone'}"`)).join('');};
+const popText=(h,txt,bad)=>{const r=h.getBoundingClientRect(),br=$('#board').getBoundingClientRect();const p=document.createElement('span');p.className='pop'+(bad?' bad':'');p.textContent=txt;p.style.left=(r.left-br.left+r.width*.55)+'px';p.style.top=(r.top-br.top+r.height*.1)+'px';$('#board').appendChild(p);
+  if(g&&!reduce)g.fromTo(p,{y:10,opacity:0,scale:.8},{y:-30,opacity:1,scale:1,duration:.5,ease:'expo.out',onComplete:()=>g.to(p,{opacity:0,duration:.3,onComplete:()=>p.remove()})});else setTimeout(()=>p.remove(),600);};
+const spawn=()=>{if(!S.on)return;const free=holes.filter(h=>!h.classList.contains('up')&&!h.classList.contains('hit'));if(free.length){const h=free[Math.floor(Math.random()*free.length)];const good=Math.random()<.27;const item=good?GOOD[Math.floor(Math.random()*GOOD.length)]:BUGS[Math.floor(Math.random()*BUGS.length)];
+  h.dataset.kind=good?'g':'b';h.dataset.name=item[0];paint(h,good?'g':'b',item[0]);h.classList.remove('hit');h.classList.add('up');if(!good)S.shown++;
+  const stay=Math.max(700,1500-S.elapsed*22);h._t=setTimeout(()=>{if(h.classList.contains('up')){h.classList.remove('up');if(!good)S.streak=0;hud();}},stay);}
+  spawnT=setTimeout(spawn,Math.max(380,820-S.elapsed*14));};
+const last=(cls,k,h,p)=>{const l=$('#last');l.className='last '+cls;l.innerHTML=`<span class="k">${k}</span><h3>${h}</h3><p>${p}</p>`;if(g&&!reduce)g.from(l.children,{opacity:0,y:8,duration:.35,stagger:.04,ease:'expo.out'});};
+holes.forEach(h=>h.addEventListener('pointerdown',e=>{e.preventDefault();if(!S||!S.on||!h.classList.contains('up'))return;clearTimeout(h._t);h.classList.replace('up','hit');setTimeout(()=>h.classList.remove('hit'),300);
+  if(g&&!reduce)g.fromTo('#board',{scale:.995},{scale:1,duration:.25,ease:'expo.out'});
+  if(h.dataset.kind==='g'){S.lives--;S.streak=0;S.goodHits++;popText(h,'−1 life',1);const it=GOOD.find(x=>x[0]===h.dataset.name);last('oops','OOPS · THAT WAS A GOOD PATTERN',it[0],it[1]);if(g&&!reduce)g.fromTo('#hearts',{x:-6},{x:0,duration:.4,ease:'elastic.out(1,.3)'});if(S.lives<=0){hud();return end();}}
+  else{S.streak++;S.bugs++;S.best=Math.max(S.best,S.streak);const mult=S.streak>=3?2:1;const add=20*mult;S.pts+=add;S.hitNames.add(h.dataset.name);popText(h,'+'+add);const it=BUGS.find(x=>x[0]===h.dataset.name);last('',`LAST HIT · +20${mult>1?' × COMBO '+S.streak:''}`,it[0],it[1]);}
+  hud();}));
+const start=()=>{S={on:true,pts:0,bugs:0,lives:3,streak:0,best:0,goodHits:0,shown:0,elapsed:0,hitNames:new Set()};holes.forEach(h=>{h.classList.remove('up','hit');clearTimeout(h._t);});
+  last('','READY','Watch the holes','Moles are UX bugs. Whack them. Green checks are good patterns: leave them alone.');show('v-play');hud();
+  const bar=$('#tbar i');if(g){g.killTweensOf(bar);g.fromTo(bar,{scaleX:1},{scaleX:0,duration:30,ease:'none'});}
+  const t0=performance.now();tick=setInterval(()=>{S.elapsed=(performance.now()-t0)/1000;const left=Math.max(0,30-S.elapsed);$('#timer').textContent='00:'+pad(Math.ceil(left));if(left<=0)end();},200);
+  setTimeout(spawn,500);};
+const end=()=>{if(!S.on)return;S.on=false;clearInterval(tick);clearTimeout(spawnT);holes.forEach(h=>{clearTimeout(h._t);h.classList.remove('up');});
+  const acc=S.bugs+S.goodHits?Math.round(S.bugs/(S.bugs+S.goodHits)*100):0;if(S.pts>best){best=S.pts;try{localStorage.setItem('cs-wam-best',best)}catch(_){}}setBest();
+  const great=S.bugs>=8&&S.lives>0;
+  $('#r-k').textContent=(S.lives<=0?'OUT OF LIVES':'TIME’S UP')+' · +'+S.pts+' PTS';
+  $('#r-h').innerHTML=great?'You’re a certified <em>Bug Squasher.</em>':'Nice try. <em>Have another go.</em>';
+  $('#r-p').textContent=`You whacked ${S.bugs} UX bug${S.bugs===1?'':'s'}${S.goodHits?` and hit ${S.goodHits} good pattern${S.goodHits===1?'':'s'}`:' and spared every good pattern'}. ${great?'A sharp eye like that is exactly what good products need.':'Moles are bugs, green checks are good patterns.'}`;
+  $('#badge').style.filter=great?'':'grayscale(.85)';
+  $('#lessons').innerHTML=BUGS.map(b=>`<li style="opacity:${S.hitNames.has(b[0])?1:.45}"><b>${b[0]}</b><span>${b[2]}</span></li>`).join('');
+  show('v-res');
+  const n={b:0,a:0,c:1};if(g&&!reduce){g.to(n,{b:S.bugs,a:acc,c:Math.max(1,S.best),duration:1.2,ease:'power3.out',onUpdate:()=>{$('#r-bugs').textContent=Math.round(n.b);$('#r-acc').textContent=Math.round(n.a)+'%';$('#r-combo').textContent='×'+Math.round(n.c);}});
+    g.from('#badge',{scale:.7,rotate:-20,opacity:0,duration:1.1,ease:'elastic.out(1,.6)'});if(great)confetti();}
+  else{$('#r-bugs').textContent=S.bugs;$('#r-acc').textContent=acc+'%';$('#r-combo').textContent='×'+Math.max(1,S.best);}
+  $('#share').onclick=async()=>{const t=`I scored ${S.pts} on Chidinma Samson’s Whack-a-Mole and whacked ${S.bugs} UX bugs.`;try{await navigator.clipboard.writeText(t);$('#share').textContent='Copied to clipboard';}catch(_){ $('#share').textContent=t;}setTimeout(()=>$('#share').textContent='Share my score',2200);};};
+const confetti=()=>{const c=$('#confetti');const cols=['#d11f68','#fcb9d9','#16b679','#f5b546','#fefefe'];for(let i=0;i<70;i++){const p=document.createElement('i');p.style.background=cols[i%5];p.style.left=Math.random()*100+'%';p.style.top='-20px';c.appendChild(p);
+  g.to(p,{y:innerHeight+60,x:(Math.random()-.5)*240,rotation:Math.random()*720,duration:1.6+Math.random()*1.4,ease:'power1.in',delay:Math.random()*.4,onComplete:()=>p.remove()});}};
+$('#go').addEventListener('click',start);$('#again').addEventListener('click',start);
+$('#how').addEventListener('click',()=>{$('#howto').classList.add('on');if(g&&!reduce)g.from('#howto>div',{y:16,opacity:0,scale:.98,duration:.4,ease:'expo.out'});});
+$('#howclose').addEventListener('click',()=>$('#howto').classList.remove('on'));$('#howto').addEventListener('click',e=>{if(e.target.id==='howto')e.currentTarget.classList.remove('on');});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#howto').classList.remove('on');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.on)end();});
+}
+</script>
+</body>
+</html>
